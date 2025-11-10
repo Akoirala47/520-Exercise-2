@@ -1,0 +1,143 @@
+[
+  {
+    "id": "reverse_string",
+    "title": "Reverse a String",
+    "description": "Write a function reverse_string(s: str) -> str that returns the reverse of the input string.",
+    "function_name": "reverse_string",
+    "signature": "def reverse_string(s: str) -> str:",
+    "language": "python",
+    "tests": [
+      "assert reverse_string('abc') == 'cba'",
+      "assert reverse_string('') == ''",
+      "assert reverse_string('racecar') == 'racecar'",
+      "assert reverse_string('Hello, World!') == '!dlroW ,olleH'"
+    ]
+  },
+  {
+    "id": "is_palindrome",
+    "title": "Valid Palindrome",
+    "description": "Return True if s is a palindrome considering only alphanumeric characters and ignoring case.",
+    "function_name": "is_palindrome",
+    "signature": "def is_palindrome(s: str) -> bool:",
+    "language": "python",
+    "tests": [
+      "assert is_palindrome('A man, a plan, a canal: Panama') is True",
+      "assert is_palindrome('race a car') is False",
+      "assert is_palindrome('') is True",
+      "assert is_palindrome('0P') is False"
+    ]
+  },
+  {
+    "id": "factorial",
+    "title": "Factorial",
+    "description": "Compute n! for n >= 0 as an integer.",
+    "function_name": "factorial",
+    "signature": "def factorial(n: int) -> int:",
+    "language": "python",
+    "tests": [
+      "assert factorial(0) == 1",
+      "assert factorial(1) == 1",
+      "assert factorial(5) == 120",
+      "import pytest; pytest.raises(ValueError, factorial, -1)"
+    ]
+  },
+  {
+    "id": "fibonacci",
+    "title": "Nth Fibonacci",
+    "description": "Return the nth Fibonacci number (0-indexed), with fib(0)=0, fib(1)=1.",
+    "function_name": "fibonacci",
+    "signature": "def fibonacci(n: int) -> int:",
+    "language": "python",
+    "tests": [
+      "assert fibonacci(0) == 0",
+      "assert fibonacci(1) == 1",
+      "assert fibonacci(10) == 55",
+      "import pytest; pytest.raises(ValueError, fibonacci, -2)"
+    ]
+  },
+  {
+    "id": "two_sum",
+    "title": "Two Sum Indices",
+    "description": "Given nums and target, return a tuple of indices (i, j) such that nums[i]+nums[j]==target and i<j. If multiple, return the first in lexicographic order.",
+    "function_name": "two_sum",
+    "signature": "def two_sum(nums: list[int], target: int) -> tuple[int, int]:",
+    "language": "python",
+    "tests": [
+      "assert two_sum([2,7,11,15],9) == (0,1)",
+      "assert two_sum([3,2,4],6) == (1,2)",
+      "assert two_sum([3,3],6) == (0,1)",
+      "assert two_sum([1,2,3,4,5],9) == (3,4)"
+    ]
+  },
+  {
+    "id": "is_anagram",
+    "title": "Valid Anagram",
+    "description": "Return True if two strings are anagrams (case-insensitive, ignoring spaces and punctuation).",
+    "function_name": "is_anagram",
+    "signature": "def is_anagram(a: str, b: str) -> bool:",
+    "language": "python",
+    "tests": [
+      "assert is_anagram('anagram', 'nagaram') is True",
+      "assert is_anagram('rat', 'car') is False",
+      "assert is_anagram('Listen', 'Silent') is True",
+      "assert is_anagram('Astronomer', 'Moon starer') is True"
+    ]
+  },
+  {
+    "id": "count_vowels",
+    "title": "Count Vowels",
+    "description": "Count the number of vowels (aeiou) in the string, case-insensitive.",
+    "function_name": "count_vowels",
+    "signature": "def count_vowels(s: str) -> int:",
+    "language": "python",
+    "tests": [
+      "assert count_vowels('hello') == 2",
+      "assert count_vowels('HELLO') == 2",
+      "assert count_vowels('xyz') == 0",
+      "assert count_vowels('aEiOu') == 5"
+    ]
+  },
+  {
+    "id": "gcd",
+    "title": "Greatest Common Divisor",
+    "description": "Compute the greatest common divisor of two integers using the Euclidean algorithm.",
+    "function_name": "gcd",
+    "signature": "def gcd(a: int, b: int) -> int:",
+    "language": "python",
+    "tests": [
+      "assert gcd(54,24) == 6",
+      "assert gcd(0,5) == 5",
+      "assert gcd(5,0) == 5",
+      "assert gcd(17,13) == 1"
+    ]
+  },
+  {
+    "id": "flatten_list",
+    "title": "Flatten Nested List (one level)",
+    "description": "Flatten a list that may contain nested lists (one level deep) into a single list of elements.",
+    "function_name": "flatten_list",
+    "signature": "def flatten_list(lst: list) -> list:",
+    "language": "python",
+    "tests": [
+      "assert flatten_list([1,[2,3],4]) == [1,2,3,4]",
+      "assert flatten_list([]) == []",
+      "assert flatten_list([[1],[2],[3]]) == [1,2,3]",
+      "assert flatten_list([1,[2,[3]],4]) == [1,2,[3],4]"
+    ]
+  },
+  {
+    "id": "unique_paths",
+    "title": "Unique Paths in Grid",
+    "description": "Given m and n, return the number of unique paths from top-left to bottom-right of an m x n grid, moving only right or down.",
+    "function_name": "unique_paths",
+    "signature": "def unique_paths(m: int, n: int) -> int:",
+    "language": "python",
+    "tests": [
+      "assert unique_paths(3,7) == 28",
+      "assert unique_paths(3,2) == 3",
+      "assert unique_paths(1,10) == 1",
+      "import pytest; pytest.raises(ValueError, unique_paths, 0, 2)"
+    ]
+  }
+]
+

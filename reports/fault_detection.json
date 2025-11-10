@@ -1,0 +1,22 @@
+[
+  {
+    "problem": "is_palindrome",
+    "return_code": 1,
+    "failed": true,
+    "failed_tests": [
+      "tests/test_is_palindrome.py::test_is_palindrome_cases - AssertionError...",
+      "tests_improved/test_is_palindrome_improved.py::test_is_palindrome_unicode_and_punct",
+      "tests_improved/test_is_palindrome_improved.py::test_is_palindrome_mixed_cases_spaces"
+    ]
+  },
+  {
+    "problem": "two_sum",
+    "return_code": 1,
+    "failed": true,
+    "failed_tests": [
+      "tests/test_two_sum.py::test_two_sum_cases - assert (1, 0) == (0, 1)",
+      "tests_improved/test_two_sum_improved.py::test_two_sum_duplicate_values_earliest_lexicographic",
+      "tests_improved/test_two_sum_improved.py::test_two_sum_first_pair_not_last_seen_path"
+    ]
+  }
+]

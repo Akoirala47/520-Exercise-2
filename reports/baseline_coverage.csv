@@ -1,0 +1,11 @@
+problem,tests_passed,line_coverage_pct,branch_coverage_pct,notes
+reverse_string,1,100.0,0.0,Branch coverage not reported; tool fallback to line coverage.
+is_palindrome,1,100.0,0.0,Branch coverage not reported; tool fallback to line coverage.
+factorial,1,100.0,100.0,
+fibonacci,1,100.0,100.0,
+two_sum,1,87.5,75.0,
+is_anagram,1,100.0,0.0,Branch coverage not reported; tool fallback to line coverage.
+count_vowels,1,100.0,0.0,Branch coverage not reported; tool fallback to line coverage.
+gcd,1,100.0,100.0,
+flatten_list,1,100.0,100.0,
+unique_paths,1,100.0,100.0,

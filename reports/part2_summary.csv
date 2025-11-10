@@ -1,0 +1,3 @@
+problem,tests_passed_before,line_cov_before,branch_cov_before,tests_passed_after,line_cov_after,branch_cov_after
+is_palindrome,1,100.0,0.0,2,100.0,0.0
+two_sum,1,87.5,75.0,2,100.0,100.0

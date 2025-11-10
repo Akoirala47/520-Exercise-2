@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Exercise 2 Submission</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #111; margin: 24px; }
+h1, h2, h3 { margin: 0.5em 0 0.25em; }
+p { line-height: 1.5; }
+code, pre { background: #f6f8fa; padding: 2px 4px; border-radius: 4px; }
+pre { padding: 12px; overflow: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+th, td { border: 1px solid #e1e4e8; padding: 8px 10px; text-align: left; font-size: 14px; }
+thead th { background: #fafbfc; }
+.hint { color: #555; font-size: 13px; }
+.good { color: #0a7d00; font-weight: 600; }
+.bad { color: #b00020; font-weight: 600; }
+.small { font-size: 12px; color: #666; }
+</style>
+</head>
+<body>
+<h1>Exercise 2 — Coverage, LLM-Assisted Tests, and Fault Detection</h1>
+
+<h2>Part 1 — Baseline Coverage</h2>
+<table>
+<thead><tr><th>Problem</th><th>Tests Passed</th><th>Line Coverage (%)</th><th>Branch Coverage (%)</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>reverse_string</td><td>1</td><td>100.0</td><td>0.0</td><td>Branch coverage not reported; tool fallback to line coverage.</td></tr>
+<tr><td>is_palindrome</td><td>1</td><td>100.0</td><td>0.0</td><td>Branch coverage not reported; tool fallback to line coverage.</td></tr>
+<tr><td>factorial</td><td>1</td><td>100.0</td><td>100.0</td><td>High coverage; base case and positive n paths covered.</td></tr>
+<tr><td>fibonacci</td><td>1</td><td>100.0</td><td>100.0</td><td>High coverage; small n and iterative path exercised.</td></tr>
+<tr><td>two_sum</td><td>1</td><td>87.5</td><td>75.0</td><td>Gap from missing no‑solution and duplicate/tie‑break branches.</td></tr>
+<tr><td>is_anagram</td><td>1</td><td>100.0</td><td>0.0</td><td>Branch coverage not reported; tool fallback to line coverage.</td></tr>
+<tr><td>count_vowels</td><td>1</td><td>100.0</td><td>0.0</td><td>Branch coverage not reported; tool fallback to line coverage.</td></tr>
+<tr><td>gcd</td><td>1</td><td>100.0</td><td>100.0</td><td>High coverage; includes zero and co‑prime cases.</td></tr>
+<tr><td>flatten_list</td><td>1</td><td>100.0</td><td>100.0</td><td>High coverage; nested list flattening exercised.</td></tr>
+<tr><td>unique_paths</td><td>1</td><td>100.0</td><td>100.0</td><td>High coverage; boundary cases (m=1 or n=1) included.</td></tr>
+</tbody>
+</table>
+<p class="hint">Branch coverage may be 0% for functions with no branch points.</p>
+<p class="small">Scope: Python with pytest/pytest‑cov over <code>exercise2/src</code> using tests in <code>exercise2/tests</code>.</p>
+
+<h2>Part 2 — LLM-Assisted Test Generation & Coverage Improvement</h2>
+<h3>Selection Rationale</h3>
+<ul>
+  <li><strong>two_sum</strong>: Largest gap between line and branch coverage (87.5% vs 75.0%) and clear untested error/tie‑break paths.</li>
+  <li><strong>is_palindrome</strong>: Although line coverage was 100%, risk of missed behaviors (Unicode, punctuation, whitespace normalization) warranted targeted test expansion; demonstrates limits of line coverage when branch points are minimal/unreported.</li>
+</ul>
+<h3>Before/After Coverage Comparison</h3>
+<table>
+<thead><tr><th>Problem</th><th>Tests Passed (Before)</th><th>Line Cov (Before)</th><th>Branch Cov (Before)</th><th>Tests Passed (After)</th><th>Line Cov (After)</th><th>Branch Cov (After)</th></tr></thead>
+<tbody>
+<tr><td>is_palindrome</td><td>1</td><td>100.0</td><td>0.0</td><td>2</td><td>100.0</td><td>0.0</td></tr>
+<tr><td>two_sum</td><td>1</td><td>87.5</td><td>75.0</td><td>2</td><td>100.0</td><td>100.0</td></tr>
+</tbody>
+</table>
+<p><strong>Commentary — is_palindrome</strong>: Coverage metrics remained unchanged (already 100% line; branch not reported), but added tests target Unicode accents, punctuation, and mixed‑case spacing for meaningful behavioral coverage beyond the baseline.</p>
+<p><strong>Commentary — two_sum</strong>: Added tests cover the no‑solution raise path, duplicate values with earliest lexicographic pair selection, and non‑last‑seen complement usage, lifting both line and branch coverage to 100%.</p>
+
+<h3>Iterations & Convergence</h3>
+<p>Performed one iteration of LLM‑assisted test generation for each problem. For <code>two_sum</code>, coverage reached 100% line/branch in the first iteration. For <code>is_palindrome</code>, additional tests did not change line/branch metrics (function has minimal branch points and branch reporting was not applicable), so coverage effectively converged; further prompts produced near‑duplicates without measurable coverage gain (≤ 0%).</p>
+<table>
+<thead><tr><th>Problem</th><th>Iteration</th><th>Line Coverage (%)</th><th>Branch Coverage (%)</th></tr></thead>
+<tbody>
+  <tr><td>is_palindrome</td><td>Baseline (i=0)</td><td>100.0</td><td>0.0</td></tr>
+  <tr><td>is_palindrome</td><td>After Iteration 1 (i=1)</td><td>100.0</td><td>0.0</td></tr>
+  <tr><td>two_sum</td><td>Baseline (i=0)</td><td>87.5</td><td>75.0</td></tr>
+  <tr><td>two_sum</td><td>After Iteration 1 (i=1)</td><td>100.0</td><td>100.0</td></tr>
+</tbody>
+</table>
+
+<h3>Prompts Used</h3>
+<h3>is_palindrome Prompt</h3>
+<pre>Prompt v1
+
+Produce pytest unit tests that increase branch coverage for the function is_palindrome(s: str) -> bool which should:
+- Return True if the string is a palindrome considering only alphanumeric characters and ignoring case.
+- Treat empty string as palindrome.
+Focus on tricky branches: punctuation, whitespace, numbers mixed with letters, Unicode with accents, and non‑ASCII letters. Avoid duplicates or tests equivalent to existing ones below:
+- "A man, a plan, a canal: Panama" -> True
+- "race a car" -> False
+- "" -> True
+- "0P" -> False
+
+Return a single pytest file with 6–10 succinct tests.</pre>
+
+<h3>two_sum Prompt</h3>
+<pre>Prompt v1
+
+Generate pytest unit tests that increase branch coverage for:
+two_sum(nums: list[int], target: int) -> tuple[int, int]
+Behavior:
+- Return indices (i, j) with i < j such that nums[i] + nums[j] == target
+- If multiple exist, return the first in lexicographic order
+- Raise ValueError if no solution exists
+Cover:
+- No-solution path (raises)
+- Duplicates and lexicographic tie-breaking
+- Cases where an early complement is used (not just the latest element)
+Avoid exact duplicates of existing baseline tests:
+- [2,7,11,15], 9 -> (0,1)
+- [3,2,4], 6 -> (1,2)
+- [3,3], 6 -> (0,1)
+- [1,2,3,4,5], 9 -> (3,4)</pre>
+
+<h2>Part 3 — Fault Detection Check</h2>
+<h3>is_palindrome</h3>
+<p>Status: <span class="bad">FAILED (expected)</span> · return_code=1</p>
+<ul>
+  <li><code>tests/test_is_palindrome.py::test_is_palindrome_cases - AssertionError...</code></li>
+  <li><code>tests_improved/test_is_palindrome_improved.py::test_is_palindrome_unicode_and_punct</code></li>
+  <li><code>tests_improved/test_is_palindrome_improved.py::test_is_palindrome_mixed_cases_spaces</code></li>
+</ul>
+
+<h3>two_sum</h3>
+<p>Status: <span class="bad">FAILED (expected)</span> · return_code=1</p>
+<ul>
+  <li><code>tests/test_two_sum.py::test_two_sum_cases - assert (1, 0) == (0, 1)</code></li>
+  <li><code>tests_improved/test_two_sum_improved.py::test_two_sum_duplicate_values_earliest_lexicographic</code></li>
+  <li><code>tests_improved/test_two_sum_improved.py::test_two_sum_first_pair_not_last_seen_path</code></li>
+</ul>
+<p><strong>Bug description</strong>: Buggy version updated the <code>seen</code> map before checking complements and sometimes returned the pair in reversed order, violating the <code>(i, j)</code> with <code>i &lt; j</code> and earliest‑lexicographic requirement.</p>
+<p><strong>Which tests caught it</strong>: Baseline ordering check and improved tests targeting duplicate handling and earliest‑pair selection.</p>
+<p><strong>Conclusion</strong>: Increasing branch coverage exposed the untested else/error and tie‑break paths; the additional tests revealed incorrect pair ordering and update timing.</p>
+
+<h3>Redundancy Check</h3>
+<p>Filtered out near‑duplicates of baseline cases (explicitly listed in the prompts) and removed tests that asserted identical behaviors with only superficial input differences. The final improved suites avoid overlap while exercising new paths.</p>
+
+<h2>Reproduction Instructions</h2>
+<pre>cd exercise2
+make install
+make baseline
+make part2
+make faults
+</pre>
+
+<h2>Repository Link</h2>
+<p>Provide your repository link here: <code>https://github.com/Akoirala47/520-Exercise-2</code></p>
+</body>
+</html>
+
